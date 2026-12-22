@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الملخصات | E.G.O.T.H. King Hub</title>
+  <style>
+    :root {
+      --navy: #0b132b;
+      --gold: #d4af37;
+      --gold-soft: #f3df9b;
+      --text: #f5f7fa;
+      --muted: #b8c2d8;
+      --card: rgba(22, 36, 71, 0.88);
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d2f5c, var(--navy) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      opacity: 0.05;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800;
+      color: var(--gold);
+      transform: rotate(-22deg);
+      user-select: none;
+      z-index: 0;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 19, 43, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-inline-start: 16px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--gold); }
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+    select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--navy);
+      color: var(--text);
+      font-size: 1rem;
+      min-width: 240px;
+    }
+    .btn-exam {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .panel h1 { color: var(--gold-soft); font-size: 1.65rem; margin-bottom: 18px; }
+    .points { list-style: none; display: grid; gap: 12px; }
+    .points li {
+      background: rgba(11, 19, 43, 0.72);
+      border-inline-start: 4px solid var(--gold);
+      padding: 14px 16px;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+    .note { color: var(--muted); margin-top: 12px; font-size: 0.92rem; }
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">moaz el zoz</div>
+  <header>
+    <div class="brand">
+      <span class="badge">E.G.O.T.H. VIP</span>
+      <strong>دفعة سنة أولى إيجوث الإسكندرية</strong>
+    </div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="summary.html">الملخصات</a>
+      <a href="exam.html">الامتحانات</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <select id="subjectSelect"></select>
+      <a class="btn-exam" id="goExamBtn" href="exam.html">ابدأ امتحان المادة</a>
+    </div>
+
+    <section class="panel" id="summaryPanel">
+      <h1 id="subjectTitle">جاري التحميل...</h1>
+      <ul class="points" id="pointsList"></ul>
+      <p class="note" id="statusNote"></p>
+    </section>
+  </main>
+
+  <footer>العلامة المائية: moaz el zoz — منصة إيجوث الإسكندرية</footer>
+
+  <script>
+    const SUBJECTS = [
+      "الإتيكيت والبروتوكول",
+      "السياحة والبيئة",
+      "مبادئ الإدارة",
+      "مبادئ الاقتصاد",
+      "تاريخ مصر القديمة",
+      "اللغة الإنجليزية (ESP)",
+      "اللغة الفرنسية",
+      "اللغة الإيطالية"
+    ];
+
+    const select = document.getElementById("subjectSelect");
+    const titleEl = document.getElementById("subjectTitle");
+    const listEl = document.getElementById("pointsList");
+    const panelEl = document.getElementById("summaryPanel");
+    const goExamBtn = document.getElementById("goExamBtn");
+    const noteEl = document.getElementById("statusNote");
+
+    let summariesData = {};
+
+    function getInitialSubject() {
+      const params = new URLSearchParams(location.search);
+      const fromUrl = params.get("subject");
+      return SUBJECTS.includes(fromUrl) ? fromUrl : SUBJECTS[0];
+    }
+
+    function renderSubject(subject) {
+      const info = summariesData[subject] || { dir: "rtl", points: [] };
+      panelEl.dir = info.dir || "rtl";
+      titleEl.textContent = subject;
+      goExamBtn.href = `exam.html?subject=${encodeURIComponent(subject)}`;
+
+      if (!info.points.length) {
+        listEl.innerHTML = "<li>لا توجد نقاط ملخص مسجلة لهذه المادة بعد.</li>";
+      } else {
+        listEl.innerHTML = info.points.map(p => `<li>${p}</li>`).join("");
+      }
+
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.set("subject", subject);
+      history.replaceState(null, "", nextUrl);
+    }
+
+    select.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join("");
+    select.addEventListener("change", () => renderSubject(select.value));
+
+    fetch("data/summaries.json")
+      .then(res => {
+        if (!res.ok) throw new Error("fetch failed");
+        return res.json();
+      })
+      .then(data => {
+        summariesData = data;
+        const current = getInitialSubject();
+        select.value = current;
+        renderSubject(current);
+      })
+      .catch(() => {
+        const current = getInitialSubject();
+        select.value = current;
+        titleEl.textContent = current;
+        listEl.innerHTML = "<li>تعذر قراءة data/summaries.json مباشرة من المتصفح. شغّل سيرفر محلي أو ارفع المجلد على استضافة.</li>";
+        noteEl.textContent = "تلميح: استخدم Live Server أو python -m http.server 8080";
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.G.O.T.H. King Hub | سنة أولى إيجوث الإسكندرية</title>
+  <style>
+    :root {
+      --navy: #0b132b;
+      --navy-2: #162447;
+      --gold: #d4af37;
+      --gold-soft: #f3df9b;
+      --text: #f5f7fa;
+      --muted: #b8c2d8;
+      --card: rgba(22, 36, 71, 0.85);
+      --border: rgba(212, 175, 55, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d2f5c, var(--navy) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      opacity: 0.05;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800;
+      color: var(--gold);
+      transform: rotate(-22deg);
+      user-select: none;
+      z-index: 0;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 19, 43, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-inline-start: 16px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--gold); }
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+    .hero p { color: var(--muted); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+    .controls input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--navy);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .progress-box { font-size: 0.95rem; color: var(--gold-soft); font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .card h2 { font-size: 1.15rem; color: var(--gold-soft); }
+    .score { font-size: 0.88rem; color: var(--muted); }
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-summary {
+      background: transparent;
+      color: var(--gold-soft);
+      border: 1px solid var(--gold);
+    }
+    .btn-exam {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+    }
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">moaz el zoz</div>
+  <header>
+    <div class="brand">
+      <span class="badge">E.G.O.T.H. VIP</span>
+      <strong>دفعة سنة أولى إيجوث الإسكندرية</strong>
+    </div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="summary.html">الملخصات</a>
+      <a href="exam.html">الامتحانات</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>منصة الملخصات والامتحانات التفاعلية</h1>
+      <p>8 مواد معتمدة — مراجعة سريعة، محاكاة امتحان، وحفظ تلقائي للنتائج</p>
+    </section>
+
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="ابحث عن مادة (مثال: إدارة، اقتصاد، ESP، إيطالية)..." />
+      <div class="progress-box" id="progressText">المواد المكتملة: 0 / 8</div>
+    </div>
+
+    <section class="grid" id="subjectsGrid"></section>
+  </main>
+
+  <footer>العلامة المائية: moaz el zoz — منصة إيجوث الإسكندرية</footer>
+
+  <script>
+    const SUBJECTS = [
+      "الإتيكيت والبروتوكول",
+      "السياحة والبيئة",
+      "مبادئ الإدارة",
+      "مبادئ الاقتصاد",
+      "تاريخ مصر القديمة",
+      "اللغة الإنجليزية (ESP)",
+      "اللغة الفرنسية",
+      "اللغة الإيطالية"
+    ];
+
+    const grid = document.getElementById("subjectsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const progressText = document.getElementById("progressText");
+
+    function getSavedScores() {
+      try {
+        return JSON.parse(localStorage.getItem("egoth_scores") || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function render(filter = "") {
+      const scores = getSavedScores();
+      const q = filter.trim().toLowerCase();
+      const filtered = SUBJECTS.filter(s => s.toLowerCase().includes(q));
+
+      let completed = 0;
+      SUBJECTS.forEach(s => { if (scores[s] !== undefined) completed++; });
+      progressText.textContent = `المواد المكتملة: ${completed} / ${SUBJECTS.length}`;
+
+      grid.innerHTML = filtered.map(subject => {
+        const encoded = encodeURIComponent(subject);
+        const saved = scores[subject];
+        const scoreLabel = saved !== undefined ? `آخر نتيجة: ${saved}%` : "لم يُحل بعد";
+        return `
+          <article class="card">
+            <div>
+              <h2>${subject}</h2>
+              <p class="score">${scoreLabel}</p>
+            </div>
+            <div class="actions">
+              <a class="btn btn-summary" href="summary.html?subject=${encoded}">الملخص</a>
+              <a class="btn btn-exam" href="exam.html?subject=${encoded}">الامتحان</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchInput.addEventListener("input", e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>

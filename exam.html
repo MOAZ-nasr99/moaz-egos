@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الامتحانات التفاعلية | E.G.O.T.H. King Hub</title>
+  <style>
+    :root {
+      --navy: #0b132b;
+      --gold: #d4af37;
+      --gold-soft: #f3df9b;
+      --text: #f5f7fa;
+      --muted: #b8c2d8;
+      --card: rgba(22, 36, 71, 0.9);
+      --border: rgba(212, 175, 55, 0.35);
+      --ok: #2ec4b6;
+      --bad: #ff595e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d2f5c, var(--navy) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      opacity: 0.05;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800;
+      color: var(--gold);
+      transform: rotate(-22deg);
+      user-select: none;
+      z-index: 0;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 19, 43, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-inline-start: 16px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--gold); }
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+    select, button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    select { background: var(--navy); color: var(--text); min-width: 220px; }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #b08b1e);
+      color: var(--navy);
+      font-weight: 800;
+      border: none;
+    }
+    .btn-ghost { background: transparent; color: var(--gold-soft); }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .q-text { font-size: 1.2rem; font-weight: 700; margin-bottom: 18px; line-height: 1.6; }
+    .options { display: grid; gap: 10px; margin-bottom: 20px; }
+    .opt {
+      text-align: start;
+      background: rgba(11, 19, 43, 0.78);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    .opt.correct { border-color: var(--ok); background: rgba(46, 196, 182, 0.16); }
+    .opt.wrong { border-color: var(--bad); background: rgba(255, 89, 94, 0.16); }
+    .opt.selected { border-color: var(--gold); background: rgba(212, 175, 55, 0.18); }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 14px; background: rgba(11, 19, 43, 0.85); border: 1px solid var(--gold); }
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">moaz el zoz</div>
+  <header>
+    <div class="brand">
+      <span class="badge">E.G.O.T.H. VIP</span>
+      <strong>دفعة سنة أولى إيجوث الإسكندرية</strong>
+    </div>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="summary.html">الملخصات</a>
+      <a href="exam.html">الامتحانات</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <select id="subjectSelect"></select>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-ghost" id="modePracticeBtn" type="button">وضع التدريب (فوري)</button>
+        <button class="btn-ghost" id="modeSimBtn" type="button">وضع المحاكاة</button>
+        <button class="btn-gold" id="submitExamBtn" type="button">تسليم النتيجة</button>
+      </div>
+    </div>
+
+    <section class="panel" id="examPanel">
+      <div class="meta">
+        <span id="qCounter">سؤال 0 / 0</span>
+        <span id="timerText">الوقت: 00:00</span>
+      </div>
+      <div class="q-text" id="qText">جاري تحميل الأسئلة...</div>
+      <div class="options" id="optionsBox"></div>
+      <div class="nav-btns">
+        <button class="btn-ghost" id="prevBtn" type="button">السابق</button>
+        <button class="btn-gold" id="nextBtn" type="button">التالي</button>
+      </div>
+      <div class="result-box" id="resultBox" hidden></div>
+    </section>
+  </main>
+
+  <footer>العلامة المائية: moaz el zoz — منصة إيجوث الإسكندرية</footer>
+
+  <script>
+    const SUBJECTS = [
+      "الإتيكيت والبروتوكول",
+      "السياحة والبيئة",
+      "مبادئ الإدارة",
+      "مبادئ الاقتصاد",
+      "تاريخ مصر القديمة",
+      "اللغة الإنجليزية (ESP)",
+      "اللغة الفرنسية",
+      "اللغة الإيطالية"
+    ];
+    const FOREIGN = ["اللغة الإنجليزية (ESP)", "اللغة الفرنسية", "اللغة الإيطالية"];
+
+    const select = document.getElementById("subjectSelect");
+    const panel = document.getElementById("examPanel");
+    const qCounter = document.getElementById("qCounter");
+    const timerText = document.getElementById("timerText");
+    const qText = document.getElementById("qText");
+    const optionsBox = document.getElementById("optionsBox");
+    const resultBox = document.getElementById("resultBox");
+
+    let questionsBank = {};
+    let currentSubject = SUBJECTS[0];
+    let questions = [];
+    let idx = 0;
+    let answers = {};
+    let mode = "practice"; // practice | sim
+    let seconds = 0;
+
+    setInterval(() => {
+      seconds++;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      timerText.textContent = `الوقت: ${m}:${s}`;
+    }, 1000);
+
+    function getInitialSubject() {
+      const p = new URLSearchParams(location.search).get("subject");
+      return SUBJECTS.includes(p) ? p : SUBJECTS[0];
+    }
+
+    function loadSubject(subject) {
+      currentSubject = subject;
+      questions = questionsBank[subject] || [];
+      idx = 0;
+      answers = {};
+      seconds = 0;
+      resultBox.hidden = true;
+      panel.dir = FOREIGN.includes(subject) ? "ltr" : "rtl";
+
+      const url = new URL(location.href);
+      url.searchParams.set("subject", subject);
+      history.replaceState(null, "", url);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if (!questions.length) {
+        qCounter.textContent = "0 / 0";
+        qText.textContent = "لا توجد أسئلة متاحة لهذه المادة حالياً.";
+        optionsBox.innerHTML = "";
+        return;
+      }
+      const item = questions[idx];
+      qCounter.textContent = `سؤال ${idx + 1} / ${questions.length}`;
+      qText.textContent = item.q;
+
+      const chosen = answers[idx];
+      optionsBox.innerHTML = item.options.map((opt, i) => {
+        let cls = "opt";
+        if (chosen !== undefined) {
+          if (mode === "practice") {
+            if (i === item.answer) cls += " correct";
+            else if (i === chosen) cls += " wrong";
+          } else if (i === chosen) {
+            cls += " selected";
+          }
+        }
+        return `<button class="${cls}" type="button" data-i="${i}">${opt}</button>`;
+      }).join("");
+
+      optionsBox.querySelectorAll(".opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          answers[idx] = Number(btn.dataset.i);
+          renderQuestion();
+        });
+      });
+    }
+
+    function submitExam() {
+      if (!questions.length) return;
+      let correct = 0;
+      const wrongList = [];
+      questions.forEach((item, i) => {
+        if (answers[i] === item.answer) correct++;
+        else wrongList.push({ i: i + 1, q: item.q, right: item.options[item.answer] });
+      });
+      const pct = Math.round((correct / questions.length) * 100);
+
+      try {
+        const scores = JSON.parse(localStorage.getItem("egoth_scores") || "{}");
+        scores[currentSubject] = pct;
+        localStorage.setItem("egoth_scores", JSON.stringify(scores));
+      } catch {}
+
+      resultBox.hidden = false;
+      resultBox.innerHTML = `
+        <h3>نتيجتك في ${currentSubject}: ${correct} / ${questions.length} (${pct}%)</h3>
+        <p style="margin-top:6px;color:var(--muted);">تم حفظ النتيجة تلقائياً وستظهر في الصفحة الرئيسية.</p>
+        ${wrongList.length ? `<ul style="margin-top:12px;padding-inline-start:18px;display:grid;gap:6px;">${wrongList.map(w => `<li>س${w.i}: ${w.q} — <strong>الإجابة: ${w.right}</strong></li>`).join("")}</ul>` : "<p style='margin-top:10px;color:var(--ok);'>ممتاز! كل إجاباتك صحيحة.</p>"}
+      `;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (idx > 0) { idx--; renderQuestion(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      if (idx < questions.length - 1) { idx++; renderQuestion(); }
+    });
+    document.getElementById("submitExamBtn").addEventListener("click", submitExam);
+    document.getElementById("modePracticeBtn").addEventListener("click", () => { mode = "practice"; renderQuestion(); });
+    document.getElementById("modeSimBtn").addEventListener("click", () => { mode = "sim"; renderQuestion(); });
+
+    select.innerHTML = SUBJECTS.map(s => `<option value="${s}">${s}</option>`).join("");
+    select.addEventListener("change", () => loadSubject(select.value));
+
+    fetch("data/questions.json")
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(data => {
+        questionsBank = data;
+        const init = getInitialSubject();
+        select.value = init;
+        loadSubject(init);
+      })
+      .catch(() => {
+        qText.textContent = "تعذر قراءة data/questions.json مباشرة. شغّل سيرفر محلي أو ارفع المجلد على استضافة.";
+      });
+  </script>
+</body>
+</html>
